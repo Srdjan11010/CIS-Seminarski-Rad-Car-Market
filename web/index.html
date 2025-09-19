@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Car Market</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Car Market</h1>
+      <p class="subtitle">Kupovina i prodaja automobila — pregled ponude</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="toolbar">
+      <input id="q" type="search" placeholder="Pretraga po marki ili modelu..." />
+      <select id="year">
+        <option value="">Godina (sve)</option>
+        <option>2016</option><option>2017</option><option>2018</option>
+        <option>2019</option><option>2020</option><option>2021</option>
+      </select>
+      <button id="reload">Osveži</button>
+    </section>
+
+    <section id="grid" class="grid"></section>
+    <div id="empty" class="empty hidden">Nema rezultata za zadate filtere.</div>
+    <div id="error" class="error hidden">API error: nije moguće učitati ponudu.</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© <span id="yearNow"></span> Car Market</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

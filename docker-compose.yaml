@@ -1,0 +1,61 @@
+name: car-market
+
+services:
+  db:
+    build:
+      context: ./db
+    container_name: car-db
+    env_file:
+      - .env.db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db:/docker-entrypoint-initdb.d:ro
+    networks:
+      - auto-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped	  
+
+  api:
+    build:
+      context: ./api
+    container_name: car-api
+    env_file:
+      - .env.api
+    volumes:
+      - ./api/src:/app/src:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - auto-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8081/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: nginx/Dockerfile
+    container_name: car-web
+    depends_on:
+      api:
+        condition: service_healthy
+    networks:
+      - auto-net
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+networks:
+  auto-net:
+    driver: bridge
+
+volumes:
+  pgdata:
